@@ -1,0 +1,45 @@
+﻿@inject SignInManager<IdentityUser> SignInManager
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:Arial, sans-serif; padding:16px;">
+
+    <!-- Logo -->
+    <img src="~/images/picture2.jpg" style="width:200px; height:180px; margin-bottom:32px;" alt="Logo" />
+
+    <!-- Navigation Card -->
+    <div style="background-color:white; padding:30px 40px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); width:320px; text-align:center;">
+        <h2 style="color:#1E3A8A; margin-bottom:20px;">Manage Account</h2>
+
+        <ul class="nav flex-column" style="gap:10px;">
+            <li class="nav-item">
+                <a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index"
+                   style="color:white; background-color:#1E3A8A; border-radius:6px; padding:8px 0;">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)" id="email" asp-page="./Email"
+                   style="color:white; background-color:#1E3A8A; border-radius:6px; padding:8px 0;">Email</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword"
+                   style="color:white; background-color:#1E3A8A; border-radius:6px; padding:8px 0;">Password</a>
+            </li>
+            @if (hasExternalLogins)
+            {
+                <li class="nav-item">
+                    <a id="external-login" class="nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins"
+                       style="color:white; background-color:#1E3A8A; border-radius:6px; padding:8px 0;">External Logins</a>
+                </li>
+            }
+            <li class="nav-item">
+                <a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication"
+                   style="color:white; background-color:#1E3A8A; border-radius:6px; padding:8px 0;">Two-Factor Authentication</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData"
+                   style="color:white; background-color:#1E3A8A; border-radius:6px; padding:8px 0;">Personal Data</a>
+            </li>
+        </ul>
+    </div>
+</div>

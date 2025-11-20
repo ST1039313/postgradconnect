@@ -1,0 +1,142 @@
+﻿@model IEnumerable<AuthDemo.Models.Resource>
+
+@{
+    ViewData["Title"] = "Resources";
+    var currentSearch = (string?)ViewData["CurrentSearch"] ?? "";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:24px; font-family:Arial, sans-serif;">
+
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/images/_0542477.png" alt="Home" style="width:48px; height:48px; position:absolute; bottom:16px; left:50%;" />
+    </a>
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <h2 style="color:#1E3A8A; margin-top:0;">Resources</h2>
+
+    <!-- Success message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">@TempData["Success"]</div>
+    }
+
+    <!-- Search form -->
+    <div class="mb-3 row" style="align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="flex:1; min-width:240px;">
+            <form method="get" asp-action="Index" class="d-flex" style="gap:8px; align-items:center;">
+                <div style="flex:1;">
+                    <input name="search"
+                           value="@currentSearch"
+                           id="searchInput"
+                           type="search"
+                           class="form-control"
+                           placeholder="Search by title, description, uploader, or role..."
+                           aria-label="Search resources" />
+                </div>
+
+                <div style="display:flex; gap:6px;">
+                    <button class="btn btn-outline-secondary" type="submit">Search</button>
+                    <a class="btn btn-outline-secondary" href="@Url.Action("Resources", "Resources")" title="Clear">Clear</a>
+                </div>
+            </form>
+            <small class="text-muted">Press Enter or click Search. Live filter available below.</small>
+        </div>
+    </div>
+
+    <!-- Card layout -->
+    @if (!Model.Any())
+    {
+        <p style="text-align:center; color:#555;">No resources available.</p>
+    }
+    else
+    {
+        <div id="cardsContainer" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:16px;">
+            @foreach (var r in Model)
+            {
+                <div class="resource-card" style="background:white; padding:16px; border-radius:10px; box-shadow:0 4px 14px rgba(16,24,40,0.06); display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:start; gap:12px;">
+                            <div style="flex:1;">
+                                <h3 style="margin:0 0 8px 0; color:#1E3A8A; font-size:1.05rem;">@r.Title</h3>
+                                <p style="margin:0 0 8px 0; color:#4B5563; font-size:0.95rem;">@r.Description</p>
+                            </div>
+                            <div style="text-align:right; min-width:100px;">
+                                <div style="font-size:0.8rem; color:#6B7280;"><strong>Uploaded by</strong></div>
+                                <div style="font-size:0.95rem; color:#111827;">@r.FullName</div>
+                                <div style="font-size:0.8rem; color:#6B7280;">@r.Role</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+                        <a class="btn btn-sm btn-primary"
+                           target="_blank"
+                           href="@r.FileUrl"
+                           style="padding:6px 10px;">
+                            Download
+                        </a>
+                    </div>
+
+                    <!-- Hidden fields for live filtering -->
+                    <div class="search-meta" style="display:none;">
+                        <span class="meta-title">@r.Title</span>
+                        <span class="meta-desc">@r.Description</span>
+                        <span class="meta-fullname">@r.FullName</span>
+                        <span class="meta-role">@r.Role</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById('searchInput');
+            const container = document.getElementById('cardsContainer');
+
+            if (!input || !container) return;
+
+            const cards = Array.from(container.querySelectorAll('.resource-card'));
+
+            input.addEventListener('input', function (e) {
+                const q = e.target.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const title = card.querySelector('.meta-title')?.textContent?.toLowerCase() ?? '';
+                    const desc = card.querySelector('.meta-desc')?.textContent?.toLowerCase() ?? '';
+                    const fullname = card.querySelector('.meta-fullname')?.textContent?.toLowerCase() ?? '';
+                    const role = card.querySelector('.meta-role')?.textContent?.toLowerCase() ?? '';
+                    const match = !q || title.includes(q) || desc.includes(q) || fullname.includes(q) || role.includes(q);
+
+                    card.style.display = match ? '' : 'none';
+                    if (match) visibleCount++;
+                });
+
+                let existing = document.getElementById('noResultsCard');
+                if (visibleCount === 0) {
+                    if (!existing) {
+                        existing = document.createElement('div');
+                        existing.id = 'noResultsCard';
+                        existing.style.gridColumn = '1/-1';
+                        existing.style.textAlign = 'center';
+                        existing.style.color = '#666';
+                        existing.style.padding = '18px';
+                        existing.textContent = 'No resources match that search.';
+                        container.appendChild(existing);
+                    }
+                } else {
+                    if (existing) existing.remove();
+                }
+            });
+        })();
+    </script>
+}
+
+

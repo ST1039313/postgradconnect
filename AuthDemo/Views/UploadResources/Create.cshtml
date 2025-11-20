@@ -1,0 +1,48 @@
+﻿@model AuthDemo.Models.ResourceViewModel
+
+@{
+    ViewData["Title"] = "Add Resource";
+}
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+    <h2 style="color:#1E3A8A;">Add Resource</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="File">File (PDF, DOCX, PPT, XLS)</label>
+        <input asp-for="File" type="file" class="form-control-file" />
+        <span asp-validation-for="File" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Role"></label>
+        <input asp-for="Role" class="form-control" />
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,0 +1,102 @@
+﻿@model PostgradConnect.Models.MetricsViewModel
+
+@{
+    ViewData["Title"] = "Metrics";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <h1 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">Project Metrics</h1>
+
+    <!-- KPI Row -->
+    <div style="display:flex; justify-content:center; gap:24px; margin-top:24px; margin-bottom:32px;">
+        <div style="background-color:white; border-radius:12px; box-shadow:0 2px 4px rgba(0,0,0,0.08); padding:20px; text-align:center; width:260px;">
+            <h3 style="color:#1E3A8A; font-weight:bold; margin:0;">Total Requests</h3>
+            <p style="font-size:36px; color:#10B981; margin:6px 0 0 0;">@Model.TotalRequests</p>
+        </div>
+
+        <div style="background-color:white; border-radius:12px; box-shadow:0 2px 4px rgba(0,0,0,0.08); padding:20px; text-align:center; width:260px;">
+            <h3 style="color:#1E3A8A; font-weight:bold; margin:0;">Avg Turnaround (days)</h3>
+            <p style="font-size:36px; color:#1E3A8A; margin:6px 0 0 0;">@Model.AvgTurnaroundDays</p>
+        </div>
+
+        <div style="background-color:white; border-radius:12px; box-shadow:0 2px 4px rgba(0,0,0,0.08); padding:20px; text-align:center; width:260px;">
+            <h3 style="color:#1E3A8A; font-weight:bold; margin:0;">Avg Satisfaction</h3>
+            <p style="font-size:36px; color:#1E3A8A; margin:6px 0 0 0;">@Model.AvgSatisfaction</p>
+        </div>
+    </div>
+
+    <!-- Summary mini-cards -->
+    <div style="display:flex; justify-content:center; gap:12px; margin-bottom:24px;">
+        <div style="background:white; padding:12px 18px; border-radius:10px; box-shadow:0 1px 2px rgba(0,0,0,0.06);">
+            <small style="color:#6B7280;">Pending</small>
+            <div style="font-weight:bold; color:#F59E0B;">@Model.Pending</div>
+        </div>
+        <div style="background:white; padding:12px 18px; border-radius:10px; box-shadow:0 1px 2px rgba(0,0,0,0.06);">
+            <small style="color:#6B7280;">In Progress</small>
+            <div style="font-weight:bold; color:#3B82F6;">@Model.InProgress</div>
+        </div>
+        <div style="background:white; padding:12px 18px; border-radius:10px; box-shadow:0 1px 2px rgba(0,0,0,0.06);">
+            <small style="color:#6B7280;">Completed</small>
+            <div style="font-weight:bold; color:#10B981;">@Model.Completed</div>
+        </div>
+    </div>
+
+    <!-- Details label -->
+    <h4 style="color:#10B981; margin-top:8px;">Details</h4>
+
+    <!-- Details table -->
+    <div style="max-width:1100px; margin:12px auto; background:white; border-radius:8px; padding:12px;">
+        <table class="table table-striped" style="margin-bottom:0;">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Service Type</th>
+                    <th>Urgency</th>
+                    <th>Status</th>
+                    <th>Consultant</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.RawDetails)
+                {
+                    // row is an anonymous object; use dynamic to access properties
+                    var dyn = row as dynamic;
+                    <tr>
+                        <td>@(dyn.StudentName ?? "-")</td>
+                        <td>@(dyn.ServiceType ?? "-")</td>
+                        <td>@(dyn.Urgency ?? "-")</td>
+                        <td>@(dyn.Status ?? "-")</td>
+                        <td>@(dyn.ConsultantFullName ?? "Unassigned")</td>
+                        <td>
+                            @{
+                                DateTime? created = null;
+
+                                if (dyn.CreatedAt is DateTime dt)
+                                {
+                                    created = dt;
+                                }
+                            }
+
+                            @if (created != null)
+                            {
+                                @created.Value.ToString("yyyy-MM-dd HH:mm")
+                            }
+                            else
+                            {
+                                <text>N/A</text>
+                            }
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

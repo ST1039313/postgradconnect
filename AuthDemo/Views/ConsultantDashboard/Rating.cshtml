@@ -1,0 +1,67 @@
+﻿@model IEnumerable<PostgradConnect.Models.Rating>
+
+@{
+    ViewData["Title"] = "Ratings";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <h2 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">All Ratings From Students</h2>
+
+    @if (!Model.Any())
+    {
+        <p style="text-align:center; color:#555;">No ratings available.</p>
+    }
+    else
+    {
+        <div id="ratingsContainer" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:16px; margin-top:20px;">
+
+            @foreach (var r in Model)
+            {
+                <div style="
+                            background:white;
+                            padding:16px;
+                            border-radius:10px;
+                            box-shadow:0 4px 14px rgba(16,24,40,0.06);
+                            display:flex;
+                            flex-direction:column;
+                            justify-content:space-between;
+                        ">
+
+                    <!-- Student name -->
+                    <h3 style="margin:0 0 8px 0; color:#1E3A8A; font-size:1rem;">
+                        @r.StudentName
+                    </h3>
+
+                    <!-- Stars -->
+                    <p style="margin:2px 0; color:#FACC15; font-size:1.2rem;">
+                        @string.Concat(Enumerable.Repeat("⭐", r.Stars))
+                    </p>
+
+                    <!-- Comment -->
+                    <p style="margin:2px 0; color:#4B5563;">
+                        <strong>Comment:</strong>
+                        @if (string.IsNullOrWhiteSpace(r.Comments))
+                        {
+                            <span style="color:#9CA3AF;">No comment provided</span>
+                        }
+                        else
+                        {
+                            @r.Comments
+                        }
+                    </p>
+
+                    <!-- Created date -->
+                    <p style="margin:2px 0; color:#4B5563;">
+                        <strong>Date:</strong> @r.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                    </p>
+
+                </div>
+            }
+        </div>
+    }
+</div>

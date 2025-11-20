@@ -1,0 +1,36 @@
+﻿@model PostgradConnect.Models.feedback
+
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/images/_0542477.png" alt="Home" style="width:48px; height:48px; position:absolute; bottom:16px; left:50%;" />
+    </a>
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+
+    <h2 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">Delete Service Request</h2>
+
+    <h4>Are you sure you want to delete this request?</h4>
+
+    <div>
+        <dl class="row">
+            <dt class="col-sm-3">Student Name</dt>
+            <dd class="col-sm-9">@Model.StudentName</dd>
+
+            <dt class="col-sm-3">Feedback</dt>
+            <dd class="col-sm-9">@Model.FeedbackFile</dd>
+
+            <dt class="col-sm-3">Feedback Notes</dt>
+            <dd class="col-sm-9">@Model.Notes</dd>
+
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-secondaryclass=" btn btn-primary; style="background-color:#FBBF24;">Delete</button>
+            <a asp-action="AdminList" class="btn btn-secondaryclass=" btn btn-primary; style="background-color:#FBBF24;">Cancel</a>
+        </form>
+    </div>

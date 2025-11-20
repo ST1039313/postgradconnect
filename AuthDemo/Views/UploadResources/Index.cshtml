@@ -1,0 +1,60 @@
+﻿@model IEnumerable<AuthDemo.Models.Resource>
+
+@{
+    ViewData["Title"] = "Resources";
+}
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+    <h2 style="color:#1E3A8A;">Resources</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="col-md-4 text-right mb-3">
+        @* Only show create button if user is Admin *@
+        @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+        {
+            <a class="btn btn-primary" asp-action="Create">Add Resource</a>
+        }
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Uploaded By</th>
+                <th>Role</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Title</td>
+                    <td>@r.Description</td>
+                    <td>@r.FullName</td>
+                    <td>@r.Role</td>
+                    <td style="display:flex; gap:8px;">
+                        <a class="btn btn-sm btn-primary" target="_blank" href="@r.FileUrl">Open</a>
+
+                        @* Delete button only for Admin *@
+                        @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+                        {
+                            <a class="btn btn-sm btn-danger"
+                               asp-action="Delete"
+                               asp-route-id="@r.Id"
+                               onclick="return confirm('Are you sure you want to delete this resource?');">
+                                Delete
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

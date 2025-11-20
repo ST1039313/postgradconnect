@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Information & Policies";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+  
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/images/_0542477.png" alt="Home" style="width:48px; height:48px; position:absolute; bottom:16px; left:50%;" />
+    </a>
+
+    <!-- Top Bar / Header -->
+    <h1 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:40px;">
+        Information & Policies
+    </h1>
+
+    <div style="max-width:800px; margin:40px auto; background:white; padding:24px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+        <h2 style="color:#10B981;">General Information</h2>
+        <p>Welcome to PostgradConnect. Here you can find all the policies and important information regarding our services, guidelines, and procedures.</p>
+
+        <h2 style="color:#10B981; margin-top:24px;">Policies</h2>
+        <ul>
+            <li>All consultations must be scheduled in advance.</li>
+            <li>Students must submit accurate information in their requests.</li>
+            <li>Consultants are responsible for providing professional guidance.</li>
+            <li>Respectful communication is mandatory at all times.</li>
+        </ul>
+
+        <h2 style="color:#10B981; margin-top:24px;">Privacy</h2>
+        <p>We respect your privacy. All student and consultant data are securely stored and only used for providing our services.</p>
+
+        <h2 style="color:#10B981; margin-top:24px;">Contact</h2>
+        <p>If you have questions about our policies, please contact support at <a href="mailto:support@postgradconnect.com">support@postgradconnect.com</a>.</p>
+    </div>

@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Home Dashboard";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-family:Arial, sans-serif; padding:32px;">
+    <img src="~/images/picture2.jpg" style="width:200px; height:180px; margin-bottom:24px;" alt="Logo" />
+
+    <h1 class="text-3xl font-bold mt-3" style="color:#1E3A8A;">
+        PostgradConnect
+    </h1>
+    <p class="text-green-500 text-lg" style="color:#10B981; margin-top:8px;">
+        Your central hub for research support
+    </p>
+
+    <p class="mt-4 mx-auto w-3/4 leading-relaxed" style="color:#1E3A8A; max-width:700px; margin-top:16px;">
+        PostgradConnect supports postgraduate students by uniting them with research consultants and administrators in one easy-to-use platform.
+        It simplifies academic workflows, streamlines communication, and helps track progress—reducing stress and delays.
+        Built for Dr Majoko Projects (Pty) Ltd, it ensures a smoother, more focused, and high-quality research experience.
+    </p>
+    
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:32px;">
+        <a asp-controller="StudentDashboard" asp-action="Student"
+           class="btn btn-primary"
+           style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px;">
+            Student Dashboard
+        </a>
+
+        <a asp-controller="ConsultantDashboard" asp-action="ConsultantDashboard"
+           class="btn btn-primary"
+           style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px;">
+            Consultant Dashboard
+        </a>
+
+        <a asp-controller="AdminDashboard" asp-action="Admin"
+           class="btn btn-primary"
+           style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px;">
+            Admin Dashboard
+        </a>
+
+        <a asp-controller="Resources" asp-action="Resources"
+           class="btn btn-primary"
+           style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px;">
+            Resources
+        </a>
+
+        <a asp-controller="Information" asp-action="Information"
+           class="btn btn-primary"
+           style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px;">
+            Information & Policies
+        </a>
+
+        <a asp-controller="Settings" asp-action="Settings"
+           class="btn btn-primary"
+           style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px;">
+            Settings
+        </a>
+
+       
+    </div>
+</div>
+

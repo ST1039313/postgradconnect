@@ -1,0 +1,56 @@
+﻿@model AuthDemo.Models.ServiceRequest
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+   
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+<h2 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;" >Submit Service Request</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3 mt-4" style="color:#10B981;">
+        <label asp-for="StudentName">Student Name</label>
+        <input asp-for="StudentName" class="form-control" />
+        <span asp-validation-for="StudentName" class="text-danger"></span>
+    </div>
+
+     <!-- Service Type Dropdown -->
+        <div class="mb-3 mt-4" style="color:#10B981;">
+            <label for="ServiceType" class="form-label">Service Type</label>
+            <select class="form-select" id="ServiceType" name="ServiceType">
+                <option value="">Select Service Type</option>
+                <option value="IT Support">IT Support</option>
+                <option value="Academic Support">Academic Support</option>
+                <option value="Administrative">Administrative</option>
+            </select>
+        </div>
+
+    <div class="mb-3 mt-4" style="color:#10B981;">
+        <label asp-for="Urgency"></label>
+        <select asp-for="Urgency" class="form-control">
+            <option value="">-- Select --</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+    </div>
+
+    <div class="form-group" style="color:#10B981;">
+        <label asp-for="FileName">Upload File</label>
+        <input type="file" name="file" class="form-control" />
+    </div>
+
+    <div class="form-group" style="color:#10B981;">
+        <label asp-for="Notes"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+        <button type="submit" class="btn btn-primary" style="background-color:#FBBF24;">Submit</button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

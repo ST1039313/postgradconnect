@@ -1,0 +1,76 @@
+﻿@model IEnumerable<AuthDemo.Models.ServiceRequest>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/images/_0542477.png" alt="Home" style="width:48px; height:48px; position:absolute; bottom:16px; left:50%;" />
+    </a>
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+         <!-- Other Icons -->
+    <a asp-controller="Metrics" asp-action="Index">
+        <img src="~/images/_3340017.png" alt="metrics" style="width:48px; height:48px; position:absolute; top:516px; right:0;" />
+    </a>
+
+    <a asp-controller="UploadResources" asp-action="Create">
+        <img src="~/images/resources_icon.png" alt="metrics" style="width:48px; height:48px; position:absolute; top:570px; right:0;" />
+    </a>
+
+    <a asp-controller="AdminDashboard" asp-action="Rating"
+       class="btn btn-primary"
+       style="background-color:#1E3A8A; color:#10B981; width:200px; height:80px; font-size:16px; display:flex; align-items:center; justify-content:center; border:none; border-radius:8px; position:absolute; top:500px; left:0;">
+        View Ratings
+    </a>
+
+          <!-- Dashboard Title -->
+    <h1 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">Admin Dashboard</h1>
+
+<h2 style="color:#1E3A8A;" >All Service Requests</h2>
+
+@if (!Model.Any())
+    {
+        <p style="text-align:center; color:#555;">No service requests available.</p>
+    }
+    else
+    {
+        <div id="requestsContainer" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap:16px; margin-top:16px;">
+            @foreach (var item in Model)
+            {
+                <div class="request-card" style="background:white; padding:16px; border-radius:10px; box-shadow:0 4px 14px rgba(16,24,40,0.06); display:flex; flex-direction:column; justify-content:space-between;">
+                    <div style="margin-bottom:12px;">
+                        <h3 style="margin:0 0 8px 0; color:#1E3A8A; font-size:1rem;">@item.StudentName</h3>
+                        <p style="margin:2px 0; color:#4B5563;">Service Type: <strong>@item.ServiceType</strong></p>
+                        <p style="margin:2px 0; color:#4B5563;">Urgency: <strong>@item.Urgency</strong></p>
+                        <p style="margin:2px 0; color:#4B5563;">Status: <strong>@item.Status</strong></p>
+                        <p style="margin:2px 0; color:#4B5563;">Consultant: <strong>@(item.Consultant?.FullName ?? "Unassigned")</strong></p>
+                        <p style="margin:2px 0; color:#4B5563;">Created At: <strong>@item.CreatedAt.ToString("g")</strong></p>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div style="display:flex; gap:8px; justify-content:flex-end;">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" style="padding:6px 10px;">Edit</a>
+                        <a asp-action="Assign" asp-route-id="@item.Id" class="btn btn-sm btn-info" style="padding:6px 10px;">Assign</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" style="padding:6px 10px;">Delete</a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+
+    <!-- Actions -->
+    <div style="display:flex; gap:16px; margin-bottom:16px;position:absolute; bottom:50px;left:16px; border-radius:50%;">
+       
+        <form asp-controller="AdminDashboard" asp-action="SendAnnouncement">
+            <button type="submit" class="btn btn-warning" style="background-color:#FBBF24; color:white; width:187px; height:74px;">Send Announcement</button>
+        </form>
+
+       
+
+    </div>

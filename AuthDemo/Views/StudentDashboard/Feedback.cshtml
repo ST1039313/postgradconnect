@@ -1,0 +1,94 @@
+﻿@model IEnumerable<PostgradConnect.Models.feedback>
+
+@{
+    ViewData["Title"] = "Feedback Messages";
+}
+
+<h2 class="mb-4" style="color:#1E3A8A; font-weight:700;">💬 Feedback Messages</h2>
+
+<style>
+    .message-container {
+        max-width: 750px;
+        margin: auto;
+    }
+
+    .message-bubble {
+        padding: 12px 18px;
+        border-radius: 18px;
+        margin-bottom: 15px;
+        max-width: 80%;
+        position: relative;
+        word-wrap: break-word;
+    }
+
+    .from-student {
+        background: #E0F2FE;
+        color: #0C4A6E;
+        border-left: 4px solid #38BDF8;
+        margin-right: auto;
+    }
+
+    .from-consultant {
+        background: #DCFCE7;
+        color: #065F46;
+        border-right: 4px solid #34D399;
+        margin-left: auto;
+    }
+
+    .message-meta {
+        font-size: 0.75rem;
+        opacity: 0.7;
+        margin-top: 6px;
+    }
+
+    .file-link {
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="message-container">
+
+    @foreach (var item in Model)
+    {
+        <div class="message-bubble from-consultant">
+            <div>
+                <strong>Consultant</strong><br />
+                @if (!String.IsNullOrWhiteSpace(item.Notes))
+                {
+                    <p>@item.Notes</p>
+                }
+                else
+                {
+                    <p class="text-muted fst-italic">No message written.</p>
+                }
+
+                @if (!string.IsNullOrEmpty(item.FeedbackFileName))
+                {
+                    <a class="btn btn-sm btn-primary" target="_blank" href="~/uploads/@item.FeedbackFileName">
+                        📎 Download
+                    </a>
+                }
+                else
+                {
+                    <span class="text-muted">No file</span>
+                }
+            </div>
+
+            <div class="message-meta">
+                📅 @item.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+            </div>
+        </div>
+    }
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info mt-4 text-center">
+        No messages received yet.
+    </div>
+}
+
+

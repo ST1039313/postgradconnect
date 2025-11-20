@@ -1,0 +1,38 @@
+﻿@model IEnumerable<AuthDemo.Models.ServiceRequest>
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+
+
+    <h2 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">Assigned Service Requests History</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Service Type</th>
+                <th>Urgency</th>
+                <th>Status</th>
+                <th>Created At</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.StudentName</td>
+                    <td>@item.ServiceType</td>
+                    <td>@item.Urgency</td>
+                    <td>@item.Status</td>
+                    <td>@item.CreatedAt.ToString("g")</td>
+                    <td>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>

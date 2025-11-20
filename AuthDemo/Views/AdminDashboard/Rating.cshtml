@@ -1,0 +1,51 @@
+﻿@model IEnumerable<PostgradConnect.Models.Rating>
+
+@{
+    ViewData["Title"] = "Ratings";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:20px; font-family:Arial, sans-serif;">
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <h2 style="color:#1E3A8A; margin-bottom:20px;">All Ratings from Students to Consultants</h2>
+
+    <div style="max-width:900px; margin:auto;">
+
+        @foreach (var r in Model)
+        {
+            <div style="
+                    background:white;
+                    padding:20px;
+                    margin-bottom:15px;
+                    border-radius:10px;
+                    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+                ">
+                <!-- Header: Student + Consultant -->
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                    <strong style="color:#1E3A8A;">Student: @r.StudentName</strong>
+                    <strong style="color:#1E3A8A;">Consultant: @r.ConsultantName</strong>
+                </div>
+
+                <!-- Stars -->
+                <div style="font-size:20px; margin-bottom:10px;">
+                    @string.Concat(Enumerable.Repeat("⭐", r.Stars))
+                </div>
+
+                <!-- Comment -->
+                <div style="margin-bottom:10px; color:#4B5563;">
+                    <strong>Comment:</strong><br />
+                    @r.Comments
+                </div>
+
+                <!-- Date -->
+                <div style="font-size:14px; color:#6B7280;">
+                    Rated on: @r.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

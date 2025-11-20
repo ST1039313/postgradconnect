@@ -1,0 +1,59 @@
+﻿@model PostgradConnect.Models.ConsultantChecklistViewModel
+
+@{
+    ViewData["Title"] = "My Checklist";
+}
+
+<div style="max-width:1100px; margin:20px auto; font-family:Arial, sans-serif;">
+
+    <h1 style="color:#1E3A8A;">My Requests</h1>
+
+    <div style="display:flex; gap:16px; margin-bottom:20px;">
+        <div style="background:white; padding:16px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.06); width:220px;">
+            <div style="font-size:12px; color:#6B7280;">Assigned</div>
+            <div style="font-size:28px; color:#10B981; font-weight:700;">@Model.AssignedCount</div>
+        </div>
+
+        <div style="background:white; padding:16px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.06); width:220px;">
+            <div style="font-size:12px; color:#6B7280;">Completed</div>
+            <div style="font-size:28px; color:#1E3A8A; font-weight:700;">@Model.CompletedCount</div>
+        </div>
+
+        <div style="flex:1; align-self:center;">
+            <small class="text-muted">Showing latest @Model.AssignedRequests.Count requests</small>
+        </div>
+    </div>
+
+    <div style="background:white; border-radius:8px; padding:12px;">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.AssignedRequests)
+                {
+                    <tr>
+                        <td>@r.Id</td>
+                        <td>@r.StudentName</td>
+                        <td>@r.ServiceType</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(r.Status))
+                            {
+                                <span>@r.Status</span>
+                            }
+                            else
+                            {
+                                <span>Unassigned</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

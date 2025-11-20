@@ -1,0 +1,76 @@
+﻿@model IEnumerable<AuthDemo.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+
+    <h1 style="color:#1E3A8A;">My Requests</h1>
+
+<div class="row">
+    @foreach (var r in Model)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@r.ServiceType</h5>
+                    <p>
+                        <strong>Submitted:</strong> @r.CreatedAt.ToString("yyyy-MM-dd")<br />
+                        <strong>Status:</strong> @r.Status
+                    </p>
+
+                    <!-- Step Progress -->
+                    <div class="progress-container mb-2">
+                        <div class="progress" style="height: 30px;">
+                            @{
+                                int progress = r.Status switch
+                                {
+                                    "Submitted" => 25,
+                                    "Assigned" => 50,
+                                    "Downloaded" => 75,
+                                    "Completed" => 100,
+                                    _ => 0
+                                };
+                            }
+                            <div class="progress-bar" role="progressbar" style="width:@progress%;" aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100">
+                                @progress%
+                            </div>
+                        </div>
+
+                        <!-- Steps -->
+                        <div class="d-flex justify-content-between mt-2 px-1">
+                            <span class="step @(progress >= 25 ? "completed" : "")">Submit</span>
+                            <span class="step @(progress >= 50 ? "completed" : "")">Assign</span>
+                            <span class="step @(progress >= 75 ? "completed" : "")">Download</span>
+                            <span class="step @(progress >= 100 ? "completed" : "")">Feedback</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .step {
+        font-size: 0.8rem;
+        text-align: center;
+        width: 25%;
+        color: #6c757d;
+    }
+
+        .step.completed {
+            color: #10B981; /* green */
+            font-weight: bold;
+        }
+
+    .progress {
+        background-color: #e9ecef;
+    }
+
+    .progress-bar {
+        background-color: #0d6efd; /* Bootstrap blue */
+    }
+</style>

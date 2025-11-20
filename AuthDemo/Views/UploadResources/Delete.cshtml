@@ -1,0 +1,18 @@
+﻿@model AuthDemo.Models.Resource
+
+@{
+    ViewData["Title"] = "Delete Resource";
+}
+
+<div style="max-width:600px; margin:50px auto; padding:20px; background:white; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); font-family:Arial,sans-serif;">
+    <h2 style="color:#1E3A8A;">Delete Resource</h2>
+    <p>Are you sure you want to delete the resource <strong>@Model.Title</strong> uploaded by <strong>@Model.FullName</strong>?</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div style="display:flex; gap:8px; margin-top:20px;">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

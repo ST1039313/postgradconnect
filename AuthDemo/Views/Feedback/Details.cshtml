@@ -1,0 +1,55 @@
+﻿@model PostgradConnect.Models.feedback
+
+@{
+    ViewData["Title"] = "Feedback Details";
+}
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <h2 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">Feedback Details</h2>
+
+    <div style="max-width:800px; margin:24px auto; background:white; padding:20px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+        <div class="mb-3">
+            <label style="font-weight:600; color:#10B981;">Student Name</label>
+            <div>@Model.StudentName</div>
+        </div>
+
+       
+
+        <div class="mb-3">
+            <label style="font-weight:600; color:#10B981;">Notes</label>
+            <div>@(!string.IsNullOrWhiteSpace(Model.Notes) ? Model.Notes : "-")</div>
+        </div>
+
+        <div class="mb-3">
+            <label style="font-weight:600; color:#10B981;">File</label>
+            <div>
+                @if (!string.IsNullOrEmpty(Model.FeedbackFileName))
+                {
+                    <a asp-action="Download" asp-route-id="@Model.Id">Download / View File</a>
+                    <!-- if you don't have a Download action, fallback to direct link: -->
+                    <!-- <a href="~/uploads/@Model.FeedbackFileName" target="_blank">Download / View File</a> -->
+                }
+                else
+                {
+                    <span>-</span>
+                }
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label style="font-weight:600; color:#10B981;">Created At</label>
+            <div>@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</div>
+        </div>
+
+        <div style="margin-top:18px;">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn" style="background-color:#FBBF24; color:#000; margin-right:8px;">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary" style="margin-right:8px;">Back</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+</div>

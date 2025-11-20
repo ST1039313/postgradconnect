@@ -1,0 +1,35 @@
+﻿@model IEnumerable<PostgradConnect.Models.Rating>
+
+@{
+    ViewData["Title"] = "Ratings";
+}
+
+<h2 style="color:#1E3A8A;">All Ratings</h2>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Give Rating</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Consultant</th>
+            <th>Stars</th>
+            <th>Comments</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.StudentName</td>
+                <td>@r.ConsultantName</td>
+                <td>@string.Concat(Enumerable.Repeat("⭐", r.Stars))</td>
+                <td>@r.Comments</td>
+                <td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

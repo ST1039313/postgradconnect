@@ -1,0 +1,35 @@
+﻿@model AuthDemo.Models.ServiceRequest
+
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/images/_0542477.png" alt="Home" style="width:48px; height:48px; position:absolute; bottom:16px; left:50%;" />
+    </a>
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <!-- Dashboard Title -->
+    <h2 style="color:#1E3A8A; text-align:center; font-weight:bold; margin-top:56px;">Assign Consultant</h2>
+
+    <form asp-action="Assign" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="form-group">
+            <label>Student Name:</label>
+            <input type="text" class="form-control" value="@Model.StudentName" readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Service Type:</label>
+            <input type="text" class="form-control" value="@Model.ServiceType" readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Select Consultant:</label>
+            <select name="consultantId" class="form-control" asp-items="ViewBag.Consultants"></select>
+        </div>
+
+        <button type="submit" class="btn btn-secondaryclass=" btn btn-primary; style="background-color:#FBBF24;">Assign</button>
+        <a asp-action="Admin" class="btn btn-secondaryclass=" btn btn-primary; style="background-color:#FBBF24;">Cancel</a>
+    </form>

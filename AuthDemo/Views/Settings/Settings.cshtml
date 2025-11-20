@@ -1,0 +1,51 @@
+﻿@model AuthDemo.Models.UserProfileViewModel
+@{
+    ViewData["Title"] = "Settings";
+}
+<div style="background-color:#F3F4F6; min-height:100vh; padding:16px; font-family:Arial, sans-serif; position:relative;">
+
+    <!-- Profile Icon -->
+    <img src="~/images/picture2.jpg" alt="Profile"
+         style="width:50px; height:50px; position:absolute; top:16px; right:16px; border-radius:50%;" />
+
+    <a asp-controller="Home" asp-action="Index">
+        <img src="~/images/_0542477.png" alt="Home" style="width:48px; height:48px; position:absolute; bottom:16px; left:50%;" />
+    </a>
+
+    <!-- Header with user info -->
+    <div style="display:flex; justify-content:space-between; align-items:center; background-color:#1E3A8A; color:white; padding:16px; border-radius:8px;">
+        <div>
+            <h2 style="margin:0;">Settings</h2>
+            
+        </div>
+        
+    </div>
+
+    <!-- Settings Section -->
+    <div style="margin-top:30px; background:white; padding:20px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <h3 style="color:#1E3A8A;">Language Settings</h3>
+        <form asp-action="UpdateLanguage" method="post" style="margin-top:16px;">
+            <label for="language" style="font-weight:bold;">Select Language:</label>
+            <select id="language" name="SelectedLanguage" style="padding:8px; border:1px solid #ccc; border-radius:8px; margin-left:10px;">
+                @foreach (var lang in Model.AvailableLanguages)
+                {
+                    <option value="@lang" selected="@(lang == Model.SelectedLanguage)">
+                        @lang
+                    </option>
+                }
+            </select>
+            <button type="submit" style="background-color:#10B981; color:white; border:none; border-radius:8px; padding:8px 16px; margin-left:10px;">
+                Save
+            </button>
+        </form>
+    </div>
+
+    
+
+    @if (TempData["Message"] != null)
+    {
+        <div style="margin-top:20px; color:#10B981; font-weight:bold; text-align:center;">
+            @TempData["Message"]
+        </div>
+    }
+</div>
